@@ -7,7 +7,7 @@ name = "Anubis"
 description.en = "Proof-of-work to stop AI crawlers"
 description.fr = "Preuve de travail pour stopper les robots d'indexation de l'IA"
 
-version = "1.28.1~ynh1"
+version = "1.29.0~ynh1"
 
 maintainers = []
 
@@ -44,10 +44,10 @@ ram.runtime = "50M"
     [resources.sources]
 
     [resources.sources.main]
-    amd64.url = "https://github.com/TecharoHQ/anubis/releases/download/v1.28.1/anubis-1.28.1-linux-amd64.tar.gz"
-    amd64.sha256 = "adcb3c2fdfd0fb91cbf7e8376dbcc479f654c85dd3795db3e9a06004786bbdc9"
-    arm64.url = "https://github.com/TecharoHQ/anubis/releases/download/v1.28.1/anubis-1.28.1-linux-arm64.tar.gz"
-    arm64.sha256 = "2eed4f6e40de35554aad6a66dfd017cdc76769c7141af3b0627824c910703060"
+    amd64.url = "https://github.com/TecharoHQ/anubis/releases/download/v1.29.0/anubis-1.29.0-linux-amd64.tar.gz"
+    amd64.sha256 = "c61c51446172c246a561f454be393c5652097151162fe7a383db9ce66ab2f205"
+    arm64.url = "https://github.com/TecharoHQ/anubis/releases/download/v1.29.0/anubis-1.29.0-linux-arm64.tar.gz"
+    arm64.sha256 = "59a44bf96d815b681358f9f69f578f14073c93d3aaf2539c8ca53399b85f15ed"
     
     autoupdate.strategy = "latest_github_release"
 
