@@ -1,0 +1,65 @@
+#!/bin/sh
+
+action=$1
+pending_dir=$4
+socketdir=/var/lib/nginx/anubis
+
+if [ "${action}" != "pre" ]
+then
+	exit 0
+fi
+
+mkdir -p ${socketdir}
+chown www-data:www-data ${socketdir}
+
+oldIFS=${IFS}
+IFS=,
+for domain in ${YNH_DOMAINS}
+do
+	# nginx config
+
+	configfile=${pending_dir}/../nginx/etc/nginx/conf.d/${domain}.conf
+	sed -i "/ssl_certificate_key/a\\
+\\
+    location /yunohost {\\
+        proxy_set_header Host \$http_host;\\
+        proxy_set_header X-Real-IP \$remote_addr;\\
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;\\
+        proxy_set_header X-Forwarded-Proto \$scheme;\\
+        proxy_set_header X-Forwarded-Server \$host;\\
+        proxy_pass http://unix:${socketdir}/${domain}-to-nginx.sock;\\
+    }\\
+\\
+    location / {\\
+        proxy_set_header Host \$http_host;\\
+        proxy_set_header X-Real-IP \$remote_addr;\\
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;\\
+        proxy_set_header X-Forwarded-Proto \$scheme;\\
+        proxy_set_header X-Forwarded-Server \$host;\\
+        proxy_pass http://unix:${socketdir}/${domain}-from-nginx.sock;\\
+    }\\
+}\\
+server {\\
+    listen unix:${socketdir}/${domain}-to-nginx.sock;\\
+    server_name ${domain};\\
+\\
+    # Get the visiting IP from the TLS termination server\\
+    set_real_ip_from unix:;\\
+    real_ip_header X-Real-IP;\\
+" ${configfile}
+
+	if [ ! -f /etc/anubis/${domain}.env ]
+	then
+		echo "BIND=/var/lib/nginx/anubis/${domain}-from-nginx.sock
+BIND_NETWORK=unix
+DIFFICULTY=4
+METRICS_BIND=:9090
+SERVE_ROBOTS_TXT=0
+POLICY_FNAME=/etc/anubis/${domain}.botPolicies.yaml
+TARGET=unix:/var/lib/nginx/anubis/${domain}-to-nginx.sock
+SLOG_LEVEL=INFO" > /etc/anubis/${domain}.env
+		cp /usr/share/doc/anubis/botPolicies.yaml /etc/anubis/${domain}.botPolicies.yaml
+		systemctl enable --now anubis@${domain}.service
+	fi
+done
+IFS=${oldIFS}

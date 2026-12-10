@@ -19,9 +19,9 @@ chmod +x "$install_dir/bin/anubis"
 #=================================================
 # APP INITIAL CONFIGURATION
 #=================================================
-ynh_script_progression "Adding $app's configuration files..."
+#ynh_script_progression "Adding $app's configuration files..."
 
-ynh_config_add --template=".env" --destination="$install_dir/anubis.env"
+#ynh_config_add --template=".env" --destination="$install_dir/anubis.env"
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -29,7 +29,7 @@ ynh_config_add --template=".env" --destination="$install_dir/anubis.env"
 ynh_script_progression "Adding system configurations related to $app..."
 
 # Create a dedicated NGINX config using the conf/nginx.conf template
-ynh_config_add_nginx
+#ynh_config_add_nginx
 
 # Create a dedicated systemd config
 ynh_config_add_systemd
