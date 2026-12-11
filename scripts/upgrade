@@ -27,14 +27,14 @@ chmod +x "$install_dir/anubis"
 #=================================================
 #ynh_script_progression "Updating $app's configuration files..."
 
-#ynh_config_add --template=".env" --destination="$install_dir/anubis.env"
+ynh_config_add --template=".env" --destination="$install_dir/anubis.env"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATION
 #=================================================
 ynh_script_progression "Upgrading system configurations related to $app..."
 
-#ynh_config_add_nginx
+ynh_config_add_nginx
 
 ynh_config_add_systemd
 
